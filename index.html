@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CorePOS Pro | Sistema de punto de venta local para tiendas pequeñas</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+<style>
+    /* =========================================
+       1. RESETS Y ESTILOS GENERALES
+       ========================================= */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background: #ffffff;
+        color: #1e293b;
+        line-height: 1.5;
+        overflow-x: hidden;
+        width: 100%;
+    }
+
+    /* =========================================
+       2. ELEMENTOS FLOTANTES Y BANNER
+       ========================================= */
+    .whatsapp-float {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #25D366;
+        color: white;
+        width: 65px;
+        height: 65px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+        z-index: 100;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .whatsapp-float:hover {
+        transform: scale(1.1);
+        background: #20BA5C;
+    }
+
+    .banner {
+        background: #0B4F6C;
+        color: white;
+        text-align: center;
+        padding: 10px;
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    .banner span {
+        background: #FFD700;
+        color: #1e293b;
+        padding: 4px 12px;
+        border-radius: 50px;
+        margin-left: 10px;
+        display: inline-block;
+    }
+
+    /* =========================================
+       3. HEADER Y NAVEGACIÓN
+       ========================================= */
+    .header {
+        background: white;
+        box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        padding: 15px 40px;
+        position: sticky;
+        top: 0;
+        z-index: 99;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #0B4F6C;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+    }
+
+    /* === MENÚ HAMBURGUESA (solo móvil) === */
+    .menu-toggle {
+        display: none;
+        font-size: 1.8rem;
+        color: #0B4F6C;
+        cursor: pointer;
+        background: none;
+        border: none;
+        z-index: 1001;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 30px;
+        align-items: center;
+        transition: 0.3s;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: #1e293b;
+        font-weight: 500;
+    }
+
+    .nav-links a:hover {
+        color: #0B4F6C;
+    }
+
+    .btn-contact {
+        background: #0B4F6C;
+        color: white !important;
+        padding: 10px 25px;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    /* =========================================
+       4. HERO (SECCIÓN PRINCIPAL)
+       ========================================= */
+    .hero {
+        padding: 60px 40px 80px;
+        background: linear-gradient(135deg, #f8fafc 0%, #e6f0f5 100%);
+    }
+
+    .hero-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+    }
+
+    .hero h1 {
+        font-size: 3.2rem;
+        font-weight: 800;
+        color: #0B4F6C;
+        line-height: 1.2;
+        margin-bottom: 20px;
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+        color: #5e6f7d;
+        margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn-primary, .btn-secondary {
+        padding: 16px 30px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex: 1;
+        text-align: center;
+    }
+
+    .btn-primary {
+        background: #0B4F6C;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #083C52;
+    }
+
+    .btn-secondary {
+        background: white;
+        color: #0B4F6C;
+        border: 2px solid #0B4F6C;
+    }
+
+    .hero-image {
+        background: white;
+        border-radius: 30px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+
+    .hero-image img {
+        width: 100%;
+        display: block;
+    }
+
+    .badges {
+        display: flex;
+        gap: 25px;
+        margin-top: 30px;
+        color: #5e6f7d;
+        flex-wrap: wrap;
+    }
+
+    .badges i {
+        color: #0B4F6C;
+        margin-right: 5px;
+    }
+
+    /* =========================================
+       5. SECCIONES INTERNAS
+       ========================================= */
+    .problema, .para-quien, .beneficios, .precio, .faq {
+        padding: 80px 40px;
+        background: white;
+    }
+    
+    /* Problema */
+    .problema-container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: #f8fafc;
+        padding: 50px;
+        border-radius: 40px;
+        border: 1px solid #e1e8ed;
+    }
+
+    .problema h2, .section-title h2 {
+        font-size: 2.2rem;
+        color: #0B4F6C;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .problema-list {
+        list-style: none;
+        margin-bottom: 30px;
+    }
+
+    .problema-list li {
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        color: #1e293b;
+    }
+
+    .problema-list i {
+        color: #ef4444;
+        font-size: 1.3rem;
+        width: 25px;
+    }
+
+    .problema-solucion {
+        background: #0B4F6C;
+        color: white;
+        padding: 30px;
+        border-radius: 20px;
+        margin-top: 30px;
+        font-size: 1.2rem;
+        line-height: 1.6;
+    }
+
+    /* Títulos de Sección */
+    .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+    .section-title h2 { font-size: 2.5rem; margin-bottom: 10px; }
+    .section-title p { color: #5e6f7d; font-size: 1.2rem; }
+
+    /* Grillas */
+    .negocios-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .negocio-card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        border: 1px solid #e1e8ed;
+    }
+
+    .negocio-card i {
+        font-size: 2.5rem;
+        color: #0B4F6C;
+        margin-bottom: 15px;
+    }
+    
+    .negocio-card h3 { font-size: 1.3rem; margin-bottom: 10px; }
+
+    .beneficios-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .beneficio-card {
+        background: #f8fafc;
+        padding: 40px 30px;
+        border-radius: 30px;
+        text-align: center;
+    }
+
+    .beneficio-icon {
+        width: 80px;
+        height: 80px;
+        background: #0B4F6C;
+        color: white;
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin: 0 auto 25px;
+    }
+    
+    .beneficio-card h3 { font-size: 1.5rem; margin-bottom: 15px; }
+    .beneficio-card p { color: #5e6f7d; }
+
+    /* Local */
+    .local {
+        background: linear-gradient(135deg, #0B4F6C 0%, #083C52 100%);
+        color: white;
+        padding: 60px 40px;
+    }
+
+    .local-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+    }
+
+    .local h2 { font-size: 2.5rem; margin-bottom: 20px; }
+    .local ul { list-style: none; }
+    .local li {
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .local i { color: #FFD700; }
+
+    .local-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .local-stat {
+        background: rgba(255,255,255,0.1);
+        padding: 25px;
+        border-radius: 20px;
+        text-align: center;
+    }
+    .local-stat .number { font-size: 2.5rem; font-weight: 800; color: #FFD700; }
+
+    /* Precio */
+    .precio-contexto {
+        max-width: 800px;
+        margin: 0 auto 30px;
+        text-align: center;
+        font-size: 1.2rem;
+        color: #5e6f7d;
+        background: #e6f0f5;
+        padding: 20px;
+        border-radius: 50px;
+    }
+    .precio-contexto strong { color: #0B4F6C; }
+
+    .precio-card {
+        max-width: 600px;
+        margin: 0 auto;
+        background: #f8fafc;
+        padding: 50px;
+        border-radius: 40px;
+        text-align: center;
+        border: 2px solid #0B4F6C;
+        position: relative;
+    }
+
+    .precio-badge {
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #0B4F6C;
+        color: white;
+        padding: 8px 25px;
+        border-radius: 50px;
+        font-weight: 600;
+    }
+
+    .precio h3 { font-size: 2.5rem; color: #0B4F6C; margin-bottom: 20px; }
+    .precio-valor { font-size: 4rem; font-weight: 800; color: #1e293b; margin-bottom: 10px; }
+    .precio-valor span { font-size: 1.2rem; color: #5e6f7d; font-weight: 400; }
+
+    .precio-detalle {
+        background: #e6f0f5;
+        padding: 15px;
+        border-radius: 50px;
+        display: inline-block;
+        margin: 20px 0;
+        font-weight: 600;
+    }
+
+    .precio-features {
+        list-style: none;
+        text-align: left;
+        max-width: 400px;
+        margin: 30px auto;
+    }
+    .precio-features li { margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+    .precio-features i { color: #0B4F6C; width: 25px; }
+
+    .btn-precio {
+        background: #0B4F6C;
+        color: white;
+        padding: 18px 40px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1.2rem;
+        display: block;
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    .btn-precio:hover { background: #083C52; }
+    
+    .urgencia { margin-top: 15px; color: #5e6f7d; font-style: italic; }
+
+    /* FAQ */
+    .faq-grid { max-width: 800px; margin: 0 auto; }
+    .faq-item {
+        background: white;
+        padding: 20px 25px;
+        border-radius: 15px;
+        margin-bottom: 15px;
+        border: 1px solid #e1e8ed;
+        cursor: pointer;
+    }
+    .faq-question {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        font-size: 1.1rem;
+    }
+    .faq-answer { margin-top: 15px; color: #5e6f7d; display: none; }
+    .faq-item.active .faq-answer { display: block; }
+
+    /* CTA */
+    .cta {
+        padding: 60px 40px;
+        background: linear-gradient(135deg, #0B4F6C 0%, #083C52 100%);
+        text-align: center;
+        color: white;
+    }
+    .cta h2 { font-size: 2.8rem; margin-bottom: 20px; }
+    .cta p { font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9; }
+
+    .cta-buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        max-width: 700px;
+        margin: 0 auto;
+        flex-wrap: wrap;
+    }
+
+    .btn-cta-wa, .btn-cta-secondary {
+        padding: 18px 35px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        justify-content: center;
+        flex: 1;
+    }
+    .btn-cta-wa { background: #25D366; color: white; }
+    .btn-cta-secondary { background: white; color: #0B4F6C; }
+
+    /* Footer */
+    .footer { background: #1e293b; color: white; padding: 60px 40px 30px; }
+    .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 50px;
+    }
+    .footer-logo { font-size: 2rem; font-weight: 800; margin-bottom: 15px; }
+    .footer-logo span { color: #FFD700; }
+    .footer-about p { color: #94a3b8; }
+    .footer-links h4 { margin-bottom: 20px; }
+    .footer-links ul { list-style: none; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a { color: #94a3b8; text-decoration: none; }
+    .footer-links a:hover { color: white; }
+    
+    .social { display: flex; gap: 15px; margin-top: 20px; }
+    .social a {
+        width: 40px;
+        height: 40px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-decoration: none;
+    }
+    .footer-bottom {
+        text-align: center;
+        padding-top: 40px;
+        margin-top: 40px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        color: #94a3b8;
+    }
+
+    /* =========================================
+       6. MEDIA QUERIES (MÓVIL TOTAL)
+       ========================================= */
+    @media (max-width: 1024px) {
+        .hero-container, .local-container { grid-template-columns: 1fr; }
+        .negocios-grid, .beneficios-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+        /* === MENÚ HAMBURGUESA === */
+        .menu-toggle {
+            display: block;
+        }
+
+        .nav-links {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 250px;
+            height: 100vh;
+            background: white;
+            flex-direction: column;
+            padding: 80px 20px 30px;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            gap: 20px;
+        }
+
+        .nav-links.active {
+            right: 0;
+        }
+
+        .nav-links a {
+            width: 100%;
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            background: #f8fafc;
+        }
+
+        .btn-contact {
+            margin-top: 10px;
+        }
+
+        /* Overlay oscuro cuando el menú está abierto */
+        .menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+        }
+
+        .menu-overlay.active {
+            display: block;
+        }
+
+        /* Ajustes de Padding y Texto */
+        .header { padding: 15px 20px; }
+        .logo { font-size: 1.4rem; }
+        
+        .hero, .problema, .para-quien, .beneficios, .precio, .faq, .cta, .footer {
+            padding: 40px 20px;
+        }
+
+        /* Banner */
+        .banner {
+            font-size: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .banner span { margin: 0; align-self: center; }
+
+        /* Hero */
+        .hero { text-align: center; }
+        .hero h1 { font-size: 2rem; }
+        .hero-buttons { flex-direction: column; }
+        .badges { justify-content: center; }
+
+        /* Grillas */
+        .negocios-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        .beneficios-grid { grid-template-columns: 1fr; }
+        
+        /* Contenedores Internos */
+        .problema-container, .precio-card {
+            padding: 30px 20px;
+            width: 100%;
+        }
+
+        /* Tamaños de fuente ajustados */
+        .problema h2, .section-title h2, .local h2, .precio h3, .cta h2 {
+            font-size: 1.8rem;
+        }
+        .precio-valor { font-size: 3rem; }
+        
+        /* Stats y Footer */
+        .local-stats { grid-template-columns: 1fr; }
+        .footer-container { grid-template-columns: 1fr; text-align: center; gap: 30px; }
+        .social { justify-content: center; }
+        .cta-buttons { flex-direction: column; }
+        
+        /* Ajuste Botón WhatsApp */
+        .whatsapp-float {
+            width: 55px;
+            height: 55px;
+            font-size: 1.8rem;
+            bottom: 20px;
+            right: 20px;
+        }
+    }
+</style>
+</head>
+<body>
+
+    <!-- BANNER -->
+    <div class="banner">
+        🔥 INSTALACIÓN SIN COSTO POR LANZAMIENTO <span>Primeros 20 negocios</span>
+    </div>
+
+    <!-- WHATSAPP -->
+    <a href="https://wa.me/573219851825?text=Hola,%20quiero%20instalar%20CorePOS%20en%20mi%20negocio" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- HEADER CON MENÚ HAMBURGUESA -->
+    <header class="header">
+        <div class="logo">
+            🇨🇴 CorePOS <span style="color: #FFD700;">Pro</span>
+        </div>
+        
+        <!-- Botón Hamburguesa -->
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- Overlay (fondo oscuro cuando el menú está abierto) -->
+        <div class="menu-overlay" id="menuOverlay"></div>
+
+        <!-- Enlaces de navegación -->
+        <nav class="nav-links" id="navLinks">
+            <a href="#problema" onclick="cerrarMenu()">Problema</a>
+            <a href="#para-quien" onclick="cerrarMenu()">¿Para quién?</a>
+            <a href="#precio" onclick="cerrarMenu()">Precio</a>
+            <a href="#faq" onclick="cerrarMenu()">Preguntas</a>
+            <a href="https://wa.me/573219851825?text=Hola,%20quiero%20instalar%20CorePOS" class="btn-contact" onclick="cerrarMenu()">Agendar instalación</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-container">
+            <div>
+                <h1>¿Sabes realmente cuánto ganas cada día en tu negocio?</h1>
+                <p>Sistema de punto de venta local para tiendas pequeñas en Colombia. Deja de perder dinero por no llevar un control claro de tus ventas.</p>
+                
+                <div class="hero-buttons">
+                    <a href="https://wa.me/573219851825?text=Quiero%20saber%20m%C3%A1s%20sobre%20CorePOS" class="btn-primary">
+                        <i class="fab fa-whatsapp"></i> Agendar instalación
+                    </a>
+                    <a href="#precio" class="btn-secondary">
+                        <i class="fas fa-arrow-right"></i> Ver precio
+                    </a>
+                </div>
+
+                <div class="badges">
+                    <span><i class="fas fa-check-circle"></i> Pago único</span>
+                    <span><i class="fas fa-check-circle"></i> Instalación incluida</span>
+                    <span><i class="fas fa-check-circle"></i> Soporte directo</span>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="./CorePOS.png" alt="CorePOS">
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEMA REAL -->
+    <section class="problema" id="problema">
+        <div class="problema-container">
+            <h2>Muchos dueños de negocio están en esta situación:</h2>
+            
+            <ul class="problema-list">
+                <li><i class="fas fa-times-circle"></i> No saben cuánto ganaron realmente al final del día</li>
+                <li><i class="fas fa-times-circle"></i> Confían en la memoria o en cuentas hechas a mano</li>
+                <li><i class="fas fa-times-circle"></i> No detectan pérdidas pequeñas que se acumulan</li>
+                <li><i class="fas fa-times-circle"></i> No saben cuánto vendió cada empleado</li>
+            </ul>
+            
+            <p style="text-align: center; color: #5e6f7d; margin: 20px 0;">Eso genera desorden, estrés y pérdida de dinero.</p>
+            
+            <div class="problema-solucion">
+                <strong>CorePOS fue creado para solucionar exactamente eso.</strong><br>
+                Un sistema simple, instalado en tu propio computador, que registra cada venta y te muestra resultados claros todos los días.
+            </div>
+        </div>
+    </section>
+
+    <!-- PARA QUIÉN -->
+    <section class="para-quien" id="para-quien">
+        <div class="section-title">
+            <h2>Ideal para tu tipo de negocio</h2>
+            <p>Enfocado en tiendas físicas pequeñas</p>
+        </div>
+
+        <div class="negocios-grid">
+            <div class="negocio-card">
+                <i class="fas fa-store"></i>
+                <h3>Tienda de barrio</h3>
+            </div>
+            <div class="negocio-card">
+                <i class="fas fa-tshirt"></i>
+                <h3>Boutique / Ropa</h3>
+            </div>
+            <div class="negocio-card">
+                <i class="fas fa-tools"></i>
+                <h3>Ferretería</h3>
+            </div>
+            <div class="negocio-card">
+                <i class="fas fa-book"></i>
+                <h3>Papelería</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section class="beneficios" id="beneficios">
+        <div class="section-title">
+            <h2>Lo que CorePOS hace por ti</h2>
+            <p>Simple, sin complicaciones</p>
+        </div>
+
+        <div class="beneficios-grid">
+            <div class="beneficio-card">
+                <div class="beneficio-icon"><i class="fas fa-boxes"></i></div>
+                <h3>Inventario Real</h3>
+                <p>Agrega, edita y organiza tus productos con un par de clics. Control total de lo que ofreces.</p>
+            </div>
+            <div class="beneficio-card">
+                <div class="beneficio-icon"><i class="fas fa-moon"></i></div>
+                <h3>Modo Oscuro</h3>
+                <p>Trabaja con comodidad en cualquier horario. Cambia entre el modo claro y oscuro con un solo clic para descansar la vista.</p>
+            </div>
+            <div class="beneficio-card">
+                <div class="beneficio-icon"><i class="fas fa-file-invoice"></i></div>
+                <h3>Tickets profesionales</h3>
+                <p>Con el nombre de tu negocio, NIT e IVA incluido.</p>
+            </div>
+            <div class="beneficio-card">
+                <div class="beneficio-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Reportes diarios</h3>
+                <p>Sabes cuánto vendiste hoy, ayer o el mes pasado.</p>
+            </div>
+            <div class="beneficio-card">
+                <div class="beneficio-icon"><i class="fas fa-users"></i></div>
+                <h3>Usuarios separados</h3>
+                <p>Admin, vendedor y cajero con diferentes permisos.</p>
+            </div>
+            <div class="beneficio-card">
+                <div class="beneficio-icon"><i class="fas fa-percent"></i></div>
+                <h3>IVA configurable</h3>
+                <p>19%, 5%, 0% o el que necesites.</p>
+            </div>
+            <div class="beneficio-card">
+                <div class="beneficio-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Tus datos locales</h3>
+                <p>Todo se guarda en tu computador. Sin internet.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCAL -->
+    <section class="local">
+        <div class="local-container">
+            <div>
+                <h2>Sistema 100% local</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 30px;">Tu información está en tu computador, no en la nube. Funciona sin internet.</p>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Sin pagos mensuales</li>
+                    <li><i class="fas fa-check-circle"></i> Instalación remota incluida</li>
+                    <li><i class="fas fa-check-circle"></i> Rápido, no depende del internet</li>
+                    <li><i class="fas fa-check-circle"></i> Haces backup cuando quieras</li>
+                </ul>
+            </div>
+            <div class="local-stats">
+                <div class="local-stat">
+                    <div class="number">Local</div>
+                    <div>Sin internet</div>
+                </div>
+                <div class="local-stat">
+                    <div class="number">24/7</div>
+                    <div>Soporte WhatsApp</div>
+                </div>
+                <div class="local-stat">
+                    <div class="number">1 PC</div>
+                    <div>Un solo punto</div>
+                </div>
+                <div class="local-stat">
+                    <div class="number">Único</div>
+                    <div>Pago único</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRECIO -->
+    <section class="precio" id="precio">
+        <div class="section-title">
+            <h2>Inversión única, control para siempre</h2>
+            <p>Sin mensualidades. Sin letra pequeña.</p>
+        </div>
+
+        <div class="precio-contexto">
+            <strong>Otros sistemas cobran desde $70.000 a $90.000 mensuales.</strong><br>
+            En un año puedes pagar más de $900.000.<br>
+            Con CorePOS haces un solo pago y el sistema es tuyo.
+        </div>
+
+        <div class="precio-card">
+            <div class="precio-badge">LANZAMIENTO</div>
+            <h3>CorePOS Profesional</h3>
+            <div class="precio-valor">$399.000 <span>pago único</span></div>
+            
+            <div class="precio-detalle">
+                <i class="fas fa-calculator"></i> Menos de $1.100 por día en el primer año
+            </div>
+
+            <div style="background: #0B4F6C; color: white; padding: 10px; border-radius: 50px; margin: 15px 0;">
+                ⚡ Instalación sin costo - primeros 20 negocios
+            </div>
+
+            <ul class="precio-features">
+                <li><i class="fas fa-check-circle"></i> Ventas ilimitadas</li>
+                <li><i class="fas fa-check-circle"></i> Tickets personalizados</li>
+                <li><i class="fas fa-check-circle"></i> Reportes + Excel</li>
+                <li><i class="fas fa-check-circle"></i> Usuarios: admin, vendedor, cajero</li>
+                <li><i class="fas fa-check-circle"></i> IVA configurable</li>
+                <li><i class="fas fa-check-circle"></i> Instalación remota incluida</li>
+                <li><i class="fas fa-check-circle"></i> Capacitación por WhatsApp</li>
+            </ul>
+
+            <a href="https://wa.me/573219851825?text=Hola,%20quiero%20adquirir%20CorePOS%20con%20instalaci%C3%B3n%20sin%20costo" class="btn-precio">
+                <i class="fab fa-whatsapp"></i> Agendar instalación
+            </a>
+
+            <div class="urgencia">
+                ⏳ Instalación sin costo disponible por tiempo limitado
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <div class="section-title">
+            <h2>Preguntas frecuentes</h2>
+        </div>
+
+        <div class="faq-grid">
+            <div class="faq-item">
+                <div class="faq-question">
+                    ¿Puedo usarlo en varias computadoras?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    CorePOS funciona en una sola computadora. Es ideal para negocios con un solo punto de venta.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    ¿Cómo cargo mis productos?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    En la instalación te ayudo a cargar tus productos rápidamente. Me pasas la lista por WhatsApp y lo hacemos juntos.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    ¿Necesito internet para usarlo?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    No. CorePOS es local. Funciona sin internet, tus datos están en tu computador.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    ¿Cómo hago backup?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    La base de datos es un archivo .db que puedes copiar manualmente cuando quieras. En la instalación te explico cómo.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    ¿Qué pasa si se daña mi computador?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Si tienes tu backup, puedes instalar CorePOS en otro computador y restaurar tus datos. Yo te ayudo sin costo.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    ¿Puedo imprimir tickets?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    El sistema genera tickets como imagen PNG. Puedes imprimir esa imagen o enviarla por WhatsApp.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    ¿Maneja inventario?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    ¡Sí! CorePOS Pro incluye un módulo dedicado para que registres, edites y borres tus productos fácilmente, manteniendo el control total de lo que ofreces en tu negocio.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    ¿Hay mensualidades?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    No. Pagas una sola vez y el sistema es tuyo para siempre. Instalación y soporte incluidos.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <h2>¿Listo para controlar tus ventas?</h2>
+        <p>Instalación sin costo • Pago único • Soporte directo</p>
+        <div class="cta-buttons">
+            <a href="https://wa.me/573219851825?text=Hola,%20quiero%20agendar%20mi%20instalaci%C3%B3n%20de%20CorePOS" class="btn-cta-wa">
+                <i class="fab fa-whatsapp"></i> Agendar instalación
+            </a>
+            <a href="#precio" class="btn-cta-secondary">
+                <i class="fas fa-arrow-right"></i> Ver precio
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contacto">
+        <div class="footer-container">
+            <div>
+                <div class="footer-logo">CorePOS <span>Pro</span></div>
+                <p class="footer-about">Sistema local para tiendas pequeñas en Colombia. Hecho por Ing. Julián Venegas.</p>
+                <div class="social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/573219851825"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Enlaces</h4>
+                <ul>
+                    <li><a href="#problema">Problema</a></li>
+                    <li><a href="#para-quien">¿Para quién?</a></li>
+                    <li><a href="#precio">Precio</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contacto</h4>
+                <ul>
+                    <li><i class="fab fa-whatsapp"></i> 321 985 1825</li>
+                    <li><i class="fas fa-envelope"></i> soportecorepos@gmail.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Cajicá, Colombia</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CorePOS Pro Colombia. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // FAQ toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                });
+            });
+        });
+
+        // MENÚ HAMBURGUESA
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        const menuOverlay = document.getElementById('menuOverlay');
+
+        function toggleMenu() {
+            navLinks.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            
+            // Cambiar icono entre ☰ y ✕
+            const icon = menuToggle.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        }
+
+        function cerrarMenu() {
+            navLinks.classList.remove('active');
+            menuOverlay.classList.remove('active');
+            const icon = menuToggle.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', cerrarMenu);
+
+        // Cerrar menú al hacer click en un enlace (ya tienen onclick="cerrarMenu()")
+    </script>
+</body>
+</html>
